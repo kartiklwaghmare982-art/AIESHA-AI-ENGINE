@@ -57,6 +57,7 @@ def chat(request: TaskRequest):
         raise
 
     except Exception as error:
+        print("GEMINI FULL ERROR:", repr(error))
         raise HTTPException(
             status_code=502,
             detail="Gemini request failed: " + type(error).__name__
